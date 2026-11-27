@@ -11,7 +11,7 @@ import androidx.recyclerview.widget.RecyclerView
 class ListMenuAdapter(private val listMenu: ArrayList<Menu>) : RecyclerView.Adapter<ListMenuAdapter.ListViewHolder>() {
     override fun onCreateViewHolder(
         parent: ViewGroup,
-        viInt: Int
+        viewType: Int
     ): ListViewHolder {
         val view: View = LayoutInflater.from(parent.context)
             .inflate(R.layout.item_row_menu,parent,false)
