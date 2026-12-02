@@ -22,15 +22,16 @@ class ListMenuAdapter(private val listMenu: ArrayList<Menu>) : RecyclerView.Adap
         holder: ListViewHolder,
         position: Int
     ) {
-        val (name, description, photo) = listMenu[position]
-        holder.imgPhoto.setImageResource(photo)
-        holder.tvName.text = name
-        holder.tvDescription.text = description
+        val menu = listMenu[position]
+        holder.imgPhoto.setImageResource(menu.photo)
+        holder.tvName.text = menu.name
+        holder.tvDescription.text = menu.description
+
         holder.itemView.setOnClickListener {
             val intentDetail = Intent(holder.itemView.context, DetailMenuActivity::class.java)
-            intentDetail.putExtra("extra_name", name)
-            intentDetail.putExtra("extra_description", description)
-            intentDetail.putExtra("extra_photo", photo)
+            intentDetail.putExtra("extra_name", menu.name)
+            intentDetail.putExtra("extra_description", menu.description)
+            intentDetail.putExtra("extra_photo", menu.photo)
             holder.itemView.context.startActivity(intentDetail)
         }
     }
